@@ -9,6 +9,9 @@
    se muestra completo en español.
    Fase 4: al cambiar de idioma se emite el evento personalizado
    "idioma:cambio", que escuchan los demás módulos dinámicos.
+   Fase 5: el idioma también se puede pedir en la dirección
+   (?lang=en o ?lang=es). Así cada versión tiene su propia URL,
+   que se declara en las etiquetas hreflang y se puede compartir.
    ============================================================ */
 
 (function () {
@@ -16,7 +19,22 @@
 
   var CLAVE = "brasil-em-festa:idioma";
 
+  function idiomaDeLaUrl() {
+    var m = /[?&]lang=(es|en)(?=&|$)/i.exec(window.location.search);
+    return m ? m[1].toLowerCase() : null;
+  }
+
+  /* refleja el idioma en la barra de direcciones sin recargar la página */
+  function actualizarUrl(idioma) {
+    if (!window.history || !history.replaceState) return;
+    var busqueda = window.location.search.replace(/([?&])lang=(es|en)&?/i, "$1").replace(/[?&]$/, "");
+    if (idioma === "en") busqueda += (busqueda ? "&" : "?") + "lang=en";
+    history.replaceState(null, "", window.location.pathname + busqueda + window.location.hash);
+  }
+
   function idiomaGuardado() {
+    var deUrl = idiomaDeLaUrl();
+    if (deUrl) { guardar(deUrl); return deUrl; }
     try {
       var v = localStorage.getItem(CLAVE);
       if (v === "es" || v === "en") return v;
@@ -64,6 +82,7 @@
         var idioma = boton.dataset.idioma;
         guardar(idioma);
         aplicar(idioma);
+        actualizarUrl(idioma);
       });
     });
   });

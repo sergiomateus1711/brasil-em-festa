@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sergiomateus1711.github.io/brasil-em-festa/sitemap.xml
