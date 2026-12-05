@@ -1,0 +1,39 @@
+BRASIL EM FESTA — Fase 4: elementos dinámicos con JavaScript
+Curso Programación Web (213025) · UNAD
+Estudiante: Sergio Andrés Algarra Mateus
+==============================================================
+
+CÓMO ABRIR EL SITIO
+  1. Descomprima brasil-em-festa.zip (o descargue esta carpeta completa).
+  2. Abra index.html con cualquier navegador actualizado
+     (Chrome, Edge, Firefox o Safari). No necesita servidor ni conexión.
+
+ESTRUCTURA DE CARPETAS
+  brasil-em-festa/
+  ├── index.html          Inicio: saludo personalizado, calendario y slider
+  ├── festivales.html     Seis fichas de festivales y filtro por región
+  ├── gastronomia.html    Seis platos de fiesta y tabla de ingredientes
+  ├── LEEME.txt           Este archivo
+  ├── css/
+  │   ├── estilos.css     Hoja única (Fase 3 + estilos de los elementos dinámicos)
+  │   └── fuentes.css     Fuentes locales (@font-face)
+  ├── js/
+  │   ├── idioma.js           Cambio de idioma ES/EN y evento "idioma:cambio"
+  │   ├── menu.js             Menú plegable en móvil (botón «Menú»)
+  │   ├── desplegable.js      Submenús con mouseover/mouseout y teclado
+  │   ├── slider.js           Slider con setInterval, flechas, puntos y gestos
+  │   ├── personalizacion.js  Saludo por hora e idioma, nombre del visitante,
+  │   │                       reloj de Brasília y «Próxima fiesta» en el menú
+  │   └── filtro.js           Filtro de festivales por región
+  ├── fonts/              Tipografías WOFF2 (licencia SIL OFL)
+  └── images/             Fotografías JPEG y WebP + CREDITOS.txt
+
+QUÉ PROBAR
+  - Pase el ratón sobre «Festivales» o «Gastronomía» en el menú (escritorio),
+    o toque la flecha junto a ellos (móvil / teclado: Tab + flecha abajo).
+  - En Inicio, el saludo cambia según la hora y el idioma; escriba su
+    nombre y recargue la página.
+  - La galería de Inicio avanza sola cada 6 s; use las flechas, los puntos,
+    las teclas ← → o deslice el dedo. El botón «Pausar» la detiene.
+  - En Festivales, elija una región para filtrar las fichas.
+  - Cambie a EN: todos los mensajes generados por JavaScript se traducen.

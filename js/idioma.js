@@ -7,6 +7,8 @@
    La preferencia se guarda en localStorage y, si no existe,
    se parte del idioma del navegador. Sin JavaScript el sitio
    se muestra completo en español.
+   Fase 4: al cambiar de idioma se emite el evento personalizado
+   "idioma:cambio", que escuchan los demás módulos dinámicos.
    ============================================================ */
 
 (function () {
@@ -49,6 +51,10 @@
     document.querySelectorAll(".idioma button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.idioma === idioma));
     });
+
+    /* Fase 4: se avisa al resto de scripts (slider, saludo, filtro) para que
+       vuelvan a escribir los textos que ellos mismos generan en el DOM */
+    document.dispatchEvent(new CustomEvent("idioma:cambio", { detail: { idioma: idioma } }));
   }
 
   document.addEventListener("DOMContentLoaded", function () {

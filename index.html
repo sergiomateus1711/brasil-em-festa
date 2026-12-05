@@ -33,10 +33,36 @@
       </div>
     </div>
     <nav class="menu" id="menu-principal" aria-label="Navegación principal" data-label-es="Navegación principal" data-label-en="Main navigation">
-      <a href="index.html" aria-current="page" data-es="Inicio" data-en="Home">Inicio</a>
-      <a href="festivales.html" data-es="Festivales" data-en="Festivals">Festivales</a>
-      <a href="gastronomia.html" data-es="Gastronomía" data-en="Food">Gastronomía</a>
-      <a href="#planea" data-es="Planea tu viaje" data-en="Plan your trip">Planea tu viaje</a>
+      <ul class="menu-lista">
+        <li><a href="index.html" aria-current="page" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li class="desplegable">
+          <a href="festivales.html" data-es="Festivales" data-en="Festivals">Festivales</a>
+          <button class="sub-boton" type="button" aria-expanded="false" aria-controls="sub-festivales"
+                  aria-label="Submenú de Festivales" data-label-es="Submenú de Festivales" data-label-en="Festivals submenu"><span class="flecha" aria-hidden="true"></span></button>
+          <ul class="submenu" id="sub-festivales">
+          <li><a href="festivales.html#carnaval" lang="pt">Carnaval</a></li>
+          <li><a href="festivales.html#festas-juninas" lang="pt">Festas Juninas</a></li>
+          <li><a href="festivales.html#parintins" data-es="Festival de Parintins" data-en="Parintins Festival">Festival de Parintins</a></li>
+          <li><a href="festivales.html#bumba-meu-boi" lang="pt">Bumba Meu Boi</a></li>
+          <li><a href="festivales.html#cirio-de-nazare" lang="pt">Círio de Nazaré</a></li>
+          <li><a href="festivales.html#farroupilha" data-es="Farroupilha y Oktoberfest" data-en="Farroupilha and Oktoberfest">Farroupilha y Oktoberfest</a></li>
+          </ul>
+        </li>
+        <li class="desplegable">
+          <a href="gastronomia.html" data-es="Gastronomía" data-en="Food">Gastronomía</a>
+          <button class="sub-boton" type="button" aria-expanded="false" aria-controls="sub-gastronomia"
+                  aria-label="Submenú de Gastronomía" data-label-es="Submenú de Gastronomía" data-label-en="Food submenu"><span class="flecha" aria-hidden="true"></span></button>
+          <ul class="submenu" id="sub-gastronomia">
+          <li><a href="gastronomia.html#acaraje" lang="pt">Acarajé</a></li>
+          <li><a href="gastronomia.html#canjica" data-es="Canjica y pamonha" data-en="Canjica and pamonha">Canjica y pamonha</a></li>
+          <li><a href="gastronomia.html#pato-no-tucupi" lang="pt">Pato no tucupi</a></li>
+          <li><a href="gastronomia.html#tacaca" data-es="Tacacá y tambaqui" data-en="Tacacá and tambaqui">Tacacá y tambaqui</a></li>
+          <li><a href="gastronomia.html#feijoada" lang="pt">Feijoada</a></li>
+          <li><a href="gastronomia.html#churrasco" data-es="Churrasco y chimarrão" data-en="Churrasco and chimarrão">Churrasco y chimarrão</a></li>
+          </ul>
+        </li>
+        <li><a href="#planea" data-es="Planea tu viaje" data-en="Plan your trip">Planea tu viaje</a></li>
+      </ul>
     </nav>
   </div>
 </header>
@@ -47,6 +73,7 @@
     <div class="contenedor">
       <div class="portada-rejilla">
         <div class="portada-texto">
+          <div class="bienvenida" id="bienvenida" hidden></div>
           <h1>
           <span data-es="En Brasil el año" data-en="In Brazil the year">En Brasil el año</span>
           <span class="acento" data-es="no se cuenta en meses." data-en="isn’t counted in months.">no se cuenta en meses.</span>
@@ -100,36 +127,128 @@
       </p>
 
       <div class="cinta">
-        <article class="c-rosa">
+        <article class="c-rosa" data-fiesta="carnaval">
           <p class="mes" data-es="Febrero · Marzo" data-en="February · March">Febrero · Marzo</p>
           <h3 lang="pt">Carnaval</h3>
           <p data-es="Río, Salvador, Olinda y Recife. Escuelas de samba, trío elétrico y bloques de calle."
              data-en="Rio, Salvador, Olinda and Recife. Samba schools, trio elétrico and street blocks.">Río, Salvador, Olinda y Recife. Escuelas de samba, trío elétrico y bloques de calle.</p>
         </article>
-        <article class="c-amarelo">
+        <article class="c-amarelo" data-fiesta="festas-juninas">
           <p class="mes" data-es="Junio" data-en="June">Junio</p>
           <h3 lang="pt">Festas Juninas</h3>
           <p data-es="Campina Grande y Caruaru. Forró, hoguera, maíz y banderines de papel."
              data-en="Campina Grande and Caruaru. Forró, bonfires, corn and paper bunting.">Campina Grande y Caruaru. Forró, hoguera, maíz y banderines de papel.</p>
         </article>
-        <article class="c-azul">
+        <article class="c-azul" data-fiesta="parintins">
           <p class="mes" data-es="Junio" data-en="June">Junio</p>
           <h3 lang="pt">Festival de Parintins</h3>
           <p data-es="Amazonas. Dos bumbás, Garantido y Caprichoso, en una arena a orillas del río."
              data-en="Amazonas. Two bumbás, Garantido and Caprichoso, in an arena on the riverbank.">Amazonas. Dos bumbás, Garantido y Caprichoso, en una arena a orillas del río.</p>
         </article>
-        <article class="c-verde">
+        <article class="c-verde" data-fiesta="bumba-meu-boi">
           <p class="mes" data-es="Junio · Agosto" data-en="June · August">Junio · Agosto</p>
           <h3 lang="pt">Bumba Meu Boi</h3>
           <p data-es="Maranhão. Teatro danzado sobre la muerte y resurrección del buey."
              data-en="Maranhão. A danced play about the death and rebirth of the ox.">Maranhão. Teatro danzado sobre la muerte y resurrección del buey.</p>
         </article>
-        <article class="c-laranja">
+        <article class="c-laranja" data-fiesta="cirio-de-nazare">
           <p class="mes" data-es="Octubre" data-en="October">Octubre</p>
           <h3 lang="pt">Círio de Nazaré</h3>
           <p data-es="Belém do Pará. Dos millones de personas acompañan la cuerda de la procesión."
              data-en="Belém do Pará. Two million people walk beside the procession rope.">Belém do Pará. Dos millones de personas acompañan la cuerda de la procesión.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" aria-labelledby="titulo-galeria">
+    <div class="contenedor">
+      <h2 id="titulo-galeria" data-es="Un año de fiestas en seis imágenes" data-en="A year of festivals in six pictures">Un año de fiestas en seis imágenes</h2>
+      <p class="entradilla" data-es="La galería avanza sola cada seis segundos. Puede detenerla, moverse con las flechas, con los puntos, con las teclas ← → o deslizando el dedo en el teléfono."
+         data-en="The gallery moves on by itself every six seconds. You can pause it, move with the arrows, the dots, the ← → keys or by swiping on a phone.">
+        La galería avanza sola cada seis segundos. Puede detenerla, moverse con las flechas, con los puntos, con las teclas ← → o deslizando el dedo en el teléfono.
+      </p>
+
+      <div class="slider" data-slider data-intervalo="6000" role="region" aria-roledescription="carrusel"
+           aria-label="Galería de festivales" data-label-es="Galería de festivales" data-label-en="Festival gallery">
+        <div class="slider-ventana">
+          <div class="slider-pista" id="pista-galeria" aria-live="off">
+          <figure class="slide" id="slide-1" role="group" aria-roledescription="diapositiva" aria-label="1 de 6">
+            <picture>
+              <source type="image/webp" srcset="images/carnaval-640.webp 640w, images/carnaval-800.webp 800w, images/carnaval-1100.webp 1100w" sizes="(min-width: 1200px) 1180px, 100vw">
+              <img src="images/carnaval.jpg" width="1600" height="900" loading="lazy" alt="Desfile de una escuela de samba con trajes de plumas y fantasías de colores" data-alt-es="Desfile de una escuela de samba con trajes de plumas y fantasías de colores" data-alt-en="Samba school parade with feathered costumes and colourful fantasias">
+            </picture>
+            <figcaption>
+              <span class="slide-mes" data-es="Febrero · Marzo" data-en="February · March">Febrero · Marzo</span>
+              <strong lang="pt">Carnaval</strong>
+              <span class="slide-texto" data-es="Escuelas de samba, trío elétrico y bloques de calle en Río, Salvador y Olinda." data-en="Samba schools, trio elétrico and street blocks in Rio, Salvador and Olinda.">Escuelas de samba, trío elétrico y bloques de calle en Río, Salvador y Olinda.</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" id="slide-2" role="group" aria-roledescription="diapositiva" aria-label="2 de 6">
+            <picture>
+              <source type="image/webp" srcset="images/festas-juninas-640.webp 640w, images/festas-juninas-800.webp 800w, images/festas-juninas-1100.webp 1100w" sizes="(min-width: 1200px) 1180px, 100vw">
+              <img src="images/festas-juninas.jpg" width="1600" height="900" loading="lazy" alt="Mujeres con vestidos de chita y sombrero junino tocando triángulo y zabumba bajo banderines de papel" data-alt-es="Mujeres con vestidos de chita y sombrero junino tocando triángulo y zabumba bajo banderines de papel" data-alt-en="Women in chita dresses and June-festival hats playing triangle and zabumba under paper bunting">
+            </picture>
+            <figcaption>
+              <span class="slide-mes" data-es="Junio" data-en="June">Junio</span>
+              <strong lang="pt">Festas Juninas</strong>
+              <span class="slide-texto" data-es="Forró, hoguera y banderines de papel en los arraiais del Nordeste." data-en="Forró, bonfires and paper bunting in the arraiais of the Northeast.">Forró, hoguera y banderines de papel en los arraiais del Nordeste.</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" id="slide-3" role="group" aria-roledescription="diapositiva" aria-label="3 de 6">
+            <picture>
+              <source type="image/webp" srcset="images/parintins-640.webp 640w, images/parintins-800.webp 800w, images/parintins-1100.webp 1100w" sizes="(min-width: 1200px) 1180px, 100vw">
+              <img src="images/parintins.jpg" width="1600" height="900" loading="lazy" alt="Barco fluvial de madera con pasajeros navegando por el río Amazonas" data-alt-es="Barco fluvial de madera con pasajeros navegando por el río Amazonas" data-alt-en="Wooden river boat with passengers sailing on the Amazon river">
+            </picture>
+            <figcaption>
+              <span class="slide-mes" data-es="Junio" data-en="June">Junio</span>
+              <strong lang="pt">Festival de Parintins</strong>
+              <span class="slide-texto" data-es="Garantido y Caprichoso: la fiesta llega por el río Amazonas." data-en="Garantido and Caprichoso: the festival arrives along the Amazon river.">Garantido y Caprichoso: la fiesta llega por el río Amazonas.</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" id="slide-4" role="group" aria-roledescription="diapositiva" aria-label="4 de 6">
+            <picture>
+              <source type="image/webp" srcset="images/bumba-meu-boi-640.webp 640w, images/bumba-meu-boi-800.webp 800w, images/bumba-meu-boi-1100.webp 1100w" sizes="(min-width: 1200px) 1180px, 100vw">
+              <img src="images/bumba-meu-boi.jpg" width="1600" height="900" loading="lazy" alt="Grupo brasileño de percusión tocando surdos en la calle" data-alt-es="Grupo brasileño de percusión tocando surdos en la calle" data-alt-en="Brazilian percussion group playing surdo drums in the street">
+            </picture>
+            <figcaption>
+              <span class="slide-mes" data-es="Junio · Agosto" data-en="June · August">Junio · Agosto</span>
+              <strong lang="pt">Bumba Meu Boi</strong>
+              <span class="slide-texto" data-es="Tambores y versos en São Luís para la muerte y resurrección del buey." data-en="Drums and verses in São Luís for the death and rebirth of the ox.">Tambores y versos en São Luís para la muerte y resurrección del buey.</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" id="slide-5" role="group" aria-roledescription="diapositiva" aria-label="5 de 6">
+            <picture>
+              <source type="image/webp" srcset="images/cirio-de-nazare-640.webp 640w, images/cirio-de-nazare-800.webp 800w, images/cirio-de-nazare-1100.webp 1100w" sizes="(min-width: 1200px) 1180px, 100vw">
+              <img src="images/cirio-de-nazare.jpg" width="1600" height="900" loading="lazy" alt="Fachadas coloniales del centro histórico de Belém do Pará" data-alt-es="Fachadas coloniales del centro histórico de Belém do Pará" data-alt-en="Colonial facades in the historic centre of Belém do Pará">
+            </picture>
+            <figcaption>
+              <span class="slide-mes" data-es="Octubre" data-en="October">Octubre</span>
+              <strong lang="pt">Círio de Nazaré</strong>
+              <span class="slide-texto" data-es="Dos millones de personas acompañan la procesión por Belém do Pará." data-en="Two million people walk with the procession through Belém do Pará.">Dos millones de personas acompañan la procesión por Belém do Pará.</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" id="slide-6" role="group" aria-roledescription="diapositiva" aria-label="6 de 6">
+            <picture>
+              <source type="image/webp" srcset="images/sur-farroupilha-640.webp 640w, images/sur-farroupilha-800.webp 800w, images/sur-farroupilha-1100.webp 1100w" sizes="(min-width: 1200px) 1180px, 100vw">
+              <img src="images/sur-farroupilha.jpg" width="1600" height="900" loading="lazy" alt="Jinete con sombrero arreando ganado en campo abierto de Rio Grande do Sul" data-alt-es="Jinete con sombrero arreando ganado en campo abierto de Rio Grande do Sul" data-alt-en="Rider in a hat herding cattle on open plains in Rio Grande do Sul">
+            </picture>
+            <figcaption>
+              <span class="slide-mes" data-es="Septiembre" data-en="September">Septiembre</span>
+              <strong lang="pt">Semana Farroupilha</strong>
+              <span class="slide-texto" data-es="Cabalgatas, chimarrão y memoria gaúcha en Rio Grande do Sul." data-en="Cavalcades, chimarrão and gaúcho memory in Rio Grande do Sul.">Cabalgatas, chimarrão y memoria gaúcha en Rio Grande do Sul.</span>
+            </figcaption>
+          </figure>
+          </div>
+          <button class="slider-flecha anterior" type="button" aria-controls="pista-galeria" aria-label="Imagen anterior" data-label-es="Imagen anterior" data-label-en="Previous image"><span aria-hidden="true">&#8249;</span></button>
+          <button class="slider-flecha siguiente" type="button" aria-controls="pista-galeria" aria-label="Imagen siguiente" data-label-es="Imagen siguiente" data-label-en="Next image"><span aria-hidden="true">&#8250;</span></button>
+          <div class="slider-progreso" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="slider-barra">
+          <button class="slider-pausa" type="button" aria-controls="pista-galeria"><span class="icono-pausa" aria-hidden="true"></span><span class="texto-pausa">Pausar</span></button>
+          <div class="slider-puntos" role="group" aria-label="Elegir imagen" data-label-es="Elegir imagen" data-label-en="Choose image"></div>
+          <p class="slider-contador" aria-hidden="true"><b>01</b> / 06</p>
+        </div>
       </div>
     </div>
   </section>
@@ -238,9 +357,9 @@
       <div>
         <h2 class="pie-titulo" data-es="El sitio" data-en="The site">El sitio</h2>
         <p
-           data-es="Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML y CSS para el curso Programación Web (213025) de la UNAD."
-           data-en="Brasil em Festa is an academic project designing and building a multilingual website with HTML and CSS for the Web Programming course (213025) at UNAD.">
-          Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML y CSS para el curso Programación Web (213025) de la UNAD.
+           data-es="Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML, CSS y JavaScript para el curso Programación Web (213025) de la UNAD."
+           data-en="Brasil em Festa is an academic project designing and building a multilingual website with HTML, CSS and JavaScript for the Web Programming course (213025) at UNAD.">
+          Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML, CSS y JavaScript para el curso Programación Web (213025) de la UNAD.
         </p>
       </div>
       <div>
@@ -269,5 +388,8 @@
 
 <script src="js/idioma.js"></script>
 <script src="js/menu.js"></script>
+<script src="js/desplegable.js"></script>
+<script src="js/personalizacion.js"></script>
+<script src="js/slider.js"></script>
 </body>
 </html>

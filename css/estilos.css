@@ -1,6 +1,8 @@
 /* ============================================================
    Brasil em Festa — hoja de estilos única
    Fase 3: accesibilidad (WCAG 2.2 AA) y diseño adaptable
+   Fase 4: estilos de los elementos dinámicos creados con JavaScript
+           (menús desplegables, slider, saludo y filtro) al final del archivo
    Enfoque "mobile first": los estilos base son para teléfono y
    las consultas de medios (min-width) añaden columnas a medida
    que crece la pantalla. Todas las rejillas usan Flexbox.
@@ -38,6 +40,7 @@
 }
 
 *{ box-sizing: border-box; }
+[hidden]{ display:none !important; }   /* el atributo hidden gana a display:flex */
 html{
   scroll-behavior: smooth; background: var(--noite-bajo);
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
@@ -395,9 +398,248 @@ th{ font-family: var(--mono); font-size:.75rem; letter-spacing:.12em; text-trans
 /* Impresión: fondo blanco, texto negro, sin adornos */
 @media print{
   body{ background: #fff; color:#000; font-size: 11pt; }
-  .bandeirinhas, .luzes, .cabecera, .acciones, .paleta, .saltar{ display:none !important; }
+  .bandeirinhas, .luzes, .cabecera, .acciones, .paleta, .saltar,
+  .bienvenida, .filtro, .slider-flecha, .slider-barra, .slider-progreso{ display:none !important; }
+  .slider-pista{ transform:none !important; flex-wrap: wrap; }
+  .slide{ flex-basis: 50% !important; }
   .tarjeta, .foto{ break-inside: avoid; border-color:#999; background:#fff; box-shadow:none; }
   .tarjeta p, .entradilla, .region, .datos small, .pie p, .pie li span{ color:#333; }
   a{ color:#000; }
   section{ padding: 1rem 0; }
+}
+
+/* ============================================================
+   FASE 4 — ELEMENTOS DINÁMICOS (JavaScript)
+   Base móvil primero; las reglas de escritorio van al final
+   dentro de sus propias consultas de medios.
+   ============================================================ */
+
+/* ---------- menú con submenús desplegables ---------- */
+.menu-lista{ list-style:none; margin:0; padding:0; display:flex; flex-direction: column; }
+.menu-lista > li{ margin:0; }
+.desplegable{ display:flex; flex-wrap: wrap; align-items: stretch; }
+.desplegable > a{ flex: 1 1 auto; }
+
+.sub-boton{ display:none; }        /* sin JavaScript el submenú está siempre a la vista */
+.js .sub-boton{
+  display:inline-flex; align-items:center; justify-content:center;
+  flex: 0 0 var(--toque); min-height: var(--toque);
+  background: transparent; color: var(--areia-tenue); cursor: pointer;
+  border:0; border-bottom: 1px solid rgba(42,34,112,.6);
+}
+.sub-boton:hover{ color: var(--areia); }
+.flecha{
+  width:9px; height:9px; border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .2s ease;
+}
+.sub-boton[aria-expanded="true"] .flecha{ transform: translateY(2px) rotate(-135deg); }
+
+.submenu{ list-style:none; margin:0; padding: 0 0 .4rem 1rem; width:100%; }
+.js .submenu:not(.abierto){ display:none; }
+.menu .submenu a{ font-size:.95rem; }
+.menu .submenu a::before{
+  content:""; flex:none; width:7px; height:7px; border-radius:50%;
+  background: var(--luz); margin-right:.7rem; opacity:.8;
+}
+
+/* acceso «Próxima fiesta» creado por personalizacion.js */
+.nav-proxima a{ gap:.45rem; color: var(--luz) !important; }
+.chispa{
+  flex:none; width:8px; height:8px; border-radius:50%; background: var(--luz);
+  box-shadow: 0 0 8px 2px rgba(255,216,77,.6); animation: latir 1.6s ease-in-out infinite;
+}
+.nav-proxima .dias{
+  font-family: var(--mono); font-size:.7rem; letter-spacing:.06em;
+  padding:.1rem .5rem; border-radius:999px; background: rgba(255,216,77,.16); color: var(--luz);
+}
+
+/* ---------- saludo personalizado ---------- */
+.bienvenida{
+  background: rgba(23,18,74,.88); border:1px solid var(--noite-3); border-left:4px solid var(--luz);
+  border-radius: var(--r); padding: 1rem 1.2rem; margin-bottom: 1.8rem; max-width: 42rem;
+  font-size: .97rem; line-height:1.55;
+  animation: aparecer .5s ease both;
+}
+@keyframes aparecer{ from{ opacity:0; transform: translateY(8px); } to{ opacity:1; transform:none; } }
+.bienvenida.franja-tarde{ border-left-color: var(--laranja); }
+.bienvenida.franja-noche{ border-left-color: var(--azul); }
+.saludo-pt{ font-family: var(--display); font-weight:800; font-size:1.4rem; line-height:1.1; color: var(--luz); margin:0 0 .3rem; }
+.franja-tarde .saludo-pt{ color: var(--laranja); }
+.franja-noche .saludo-pt{ color: #8DB3FF; }
+.saludo{ margin:0 0 .55rem; }
+.saludo strong{ color: var(--areia); }
+.saludo strong:focus{ outline:none; }
+.saludo-meta{
+  display:flex; flex-wrap:wrap; gap:.15rem 1.1rem; margin:0 0 .55rem;
+  font-family: var(--mono); font-size:.75rem; color: var(--areia-tenue);
+}
+.saludo-meta span:first-child::first-letter{ text-transform: uppercase; }
+.saludo-proxima{ margin:0 0 .7rem; }
+.saludo-proxima .etiqueta{
+  font-family: var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+  color: var(--areia-tenue); margin-right:.45rem;
+}
+.saludo-proxima a{ font-weight:700; }
+.saludo-form{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .6rem; }
+.saludo-form label{ flex: 1 1 100%; font-size:.9rem; color: var(--areia-tenue); }
+.saludo-form input{
+  flex: 1 1 10rem; min-height: var(--toque); padding: 0 .85rem; font: inherit;
+  color: var(--areia); background: var(--noite-bajo);
+  border:1px solid #6B63C9; border-radius:10px;
+}
+.boton.boton-chico{ padding:.45rem 1.2rem; box-shadow:none; }
+.saludo-acciones{ display:flex; flex-wrap:wrap; gap:0 1.2rem; margin:0; }
+.enlace-boton{
+  background:none; border:0; padding:0; min-height: var(--toque); cursor:pointer;
+  font: inherit; font-size:.9rem; color: var(--amarelo); text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* marca «Próxima / Ahora» sobre la cinta del calendario */
+.cinta article{ position: relative; }
+.marca-proxima{
+  display:inline-block; margin-bottom:.45rem;
+  font-family: var(--mono); font-size:.66rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  background: var(--noite-bajo); color: var(--luz); padding:.2rem .55rem; border-radius:999px;
+}
+.cinta .es-proxima{ box-shadow: inset 0 0 0 3px var(--noite-bajo); }
+
+/* ---------- slider de imágenes ---------- */
+.slider{ margin-top: 2rem; }
+.slider-ventana{
+  position:relative; border-radius: var(--r); overflow:hidden;
+  border:1px solid var(--noite-3); background: var(--noite-2);
+}
+/* sin JavaScript: tira desplazable con «scroll snap» */
+.slider-pista{ display:flex; overflow-x:auto; scroll-snap-type: x mandatory; }
+.slide{ flex: 0 0 100%; margin:0; scroll-snap-align: start; display:flex; flex-direction: column; }
+.slide picture{ display:block; aspect-ratio: 16 / 9; }
+.slide img{ width:100%; height:100%; object-fit:cover; -webkit-user-drag: none; user-select:none; }
+.slide figcaption{ display:flex; flex-direction:column; gap:.2rem; padding: 1rem 1.1rem 1.2rem; }
+.slide-mes{ font-family: var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color: var(--luz); }
+.slide strong{ font-family: var(--display); font-size: clamp(1.35rem, 1rem + 1.6vw, 2.3rem); line-height:1.05; letter-spacing:-.02em; }
+.slide-texto{ color: var(--areia); font-size:.97rem; max-width: 52ch; }
+
+/* con JavaScript: la pista se mueve con transform */
+.js .slider-activo .slider-pista{
+  overflow: visible; scroll-snap-type: none; touch-action: pan-y;
+  transition: transform .65s cubic-bezier(.22,.61,.36,1);
+}
+.slider-flecha, .slider-barra, .slider-progreso{ display:none; }
+.js .slider-activo .slider-flecha{
+  display:flex; align-items:center; justify-content:center;
+  position:absolute; z-index:2;
+  top: calc((100vw - 2rem) * 9 / 32);        /* centro vertical de la foto en móvil */
+  width:48px; height:48px; margin-top:-24px; padding:0 0 4px;
+  border-radius:50%; border:1px solid rgba(246,239,226,.45);
+  background: rgba(6,4,26,.78); color: var(--areia);
+  font-size:2rem; line-height:1; cursor:pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.slider-flecha:hover{ background: var(--luz); color: var(--noite-bajo); }
+.slider-flecha.anterior{ left:.6rem; }
+.slider-flecha.siguiente{ right:.6rem; }
+
+.js .slider-activo .slider-progreso{
+  display:block; position:absolute; top:0; left:0; right:0; height:4px; z-index:2;
+  background: rgba(246,239,226,.18);
+}
+/* se anima transform (no width) para que el navegador no recalcule el diseño en cada cuadro */
+.slider-progreso span{ display:block; height:100%; width:100%; background: var(--luz); transform: scaleX(0); transform-origin: left center; }
+.slider-progreso.corre span{ animation: progreso var(--intervalo, 6s) linear forwards; }
+@keyframes progreso{ from{ transform: scaleX(0); } to{ transform: scaleX(1); } }
+
+.js .slider-activo .slider-barra{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin-top:1rem; }
+.slider-pausa{
+  display:inline-flex; align-items:center; gap:.6rem; min-height: var(--toque); padding: 0 1.1rem;
+  border-radius:999px; border:1px solid #6B63C9; background: transparent; color: var(--areia);
+  font-family: var(--mono); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+}
+.slider-pausa:hover{ border-color: var(--luz); }
+.icono-pausa{ width:11px; height:12px; border-left:3px solid currentColor; border-right:3px solid currentColor; }
+.slider-pausa.detenido .icono-pausa{
+  width:0; height:0; border-right:0;
+  border-left:11px solid currentColor; border-top:6px solid transparent; border-bottom:6px solid transparent;
+}
+.slider-puntos{ display:flex; justify-content:center; gap:.1rem; order:-1; flex: 1 1 100%; }
+.slider-punto{ position:relative; width:36px; height: var(--toque); padding:0; border:0; background:transparent; cursor:pointer; }
+.slider-punto::before{
+  content:""; position:absolute; top:50%; left:50%; width:12px; height:12px; margin:-6px 0 0 -6px;
+  border-radius:50%; border:2px solid var(--areia-tenue); transition: background .2s ease, transform .2s ease;
+}
+.slider-punto:hover::before{ border-color: var(--areia); }
+.slider-punto[aria-current="true"]::before{ background: var(--luz); border-color: var(--luz); transform: scale(1.25); }
+.slider-contador{ margin:0 0 0 auto; font-family: var(--mono); font-size:.85rem; color: var(--areia-tenue); }
+.slider-contador b{ color: var(--luz); font-size:1.1rem; }
+
+/* ---------- filtro por región (Festivales) ---------- */
+.filtro{ margin: 1.2rem 0 0; }
+.filtro-titulo{
+  font-family: var(--mono); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+  color: var(--areia-tenue); margin:0 0 .6rem;
+}
+.filtro-botones{ display:flex; flex-wrap:wrap; gap:.5rem; }
+.filtro-botones button{
+  min-height: var(--toque); padding: 0 1.15rem; border-radius:999px; cursor:pointer;
+  border:1px solid #6B63C9; background: transparent; color: var(--areia); font: inherit; font-size:.95rem;
+}
+.filtro-botones button:hover{ border-color: var(--luz); }
+.filtro-botones button[aria-pressed="true"]{ background: var(--luz); color: var(--noite-bajo); border-color: var(--luz); font-weight:700; }
+.filtro-estado{ font-size:.92rem; color: var(--areia-tenue); margin:.6rem 0 0; min-height:1.6em; }
+
+/* ---------- Fase 4: tableta ---------- */
+@media (min-width: 640px){
+  .slide{ position:relative; display:block; aspect-ratio: 16 / 8; }
+  .slide picture{ position:absolute; inset:0; aspect-ratio:auto; }
+  .slide figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding: 4rem 1.6rem 1.4rem;
+    background: linear-gradient(180deg, transparent, rgba(6,4,26,.9) 55%);
+  }
+  .js .slider-activo .slider-flecha{ top:50%; }
+  .slider-flecha.anterior{ left:1rem; }
+  .slider-flecha.siguiente{ right:1rem; }
+  .slider-puntos{ order:0; flex: 1 1 auto; }
+  .slider-contador{ margin-left:0; }
+}
+
+/* ---------- Fase 4: escritorio ---------- */
+@media (min-width: 900px){
+  .menu-lista{ flex-direction: row; align-items:center; gap: 1.1rem; }
+  .desplegable{ position:relative; flex-wrap: nowrap; align-items:center; }
+  .desplegable > a{ flex:none; }
+  .js .sub-boton{ flex: 0 0 26px; min-height: var(--toque); border-bottom:0; margin-left:-.35rem; }
+
+  .submenu, .js .submenu:not(.abierto){
+    display:block; position:absolute; top:100%; left:-1rem; z-index:60;
+    min-width: 16.5rem; padding:.5rem;
+    background: var(--noite-2); border:1px solid var(--noite-3); border-radius:12px;
+    box-shadow: 0 18px 40px rgba(4,2,18,.65);
+  }
+  .js .submenu{
+    opacity:0; visibility:hidden; transform: translateY(-8px);
+    transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+  }
+  .js .submenu.abierto{ opacity:1; visibility:visible; transform:none; transition: opacity .18s ease, transform .18s ease, visibility 0s; }
+  html:not(.js) .submenu{ display:none; }
+  html:not(.js) .desplegable:hover .submenu,
+  html:not(.js) .desplegable:focus-within .submenu{ display:block; }
+  .menu .submenu a{ border-bottom:0; padding:.5rem .75rem; border-radius:8px; min-height:40px; }
+  .menu .submenu a:hover, .menu .submenu a:focus-visible{ background: rgba(255,216,77,.12); color: var(--areia); }
+  .desplegable.activo > a{ color: var(--areia); }
+
+  .slide{ aspect-ratio: 21 / 9; }
+
+  .nav-proxima a{ border:1px solid rgba(255,216,77,.45) !important; border-radius:999px; padding:.2rem .8rem !important; min-height:38px; }
+  .nav-proxima a:hover{ border-color: var(--luz) !important; background: rgba(255,216,77,.08); }
+}
+/* entre 900 y 1199 px se ocultan los días para que la barra quepa en una línea */
+@media (min-width: 900px) and (max-width: 1199px){
+  .nav-proxima .dias{ display:none; }
+  .menu-lista{ gap:.85rem; }
+}
+
+/* ---------- Fase 4: preferencias del usuario ---------- */
+@media (forced-colors: active){
+  .slider-punto::before{ border-color: ButtonText; }
+  .slider-punto[aria-current="true"]::before{ background: Highlight; forced-color-adjust: none; }
+  .filtro-botones button[aria-pressed="true"]{ forced-color-adjust:none; background: Highlight; color: HighlightText; }
 }

@@ -31,10 +31,36 @@
       </div>
     </div>
     <nav class="menu" id="menu-principal" aria-label="Navegación principal" data-label-es="Navegación principal" data-label-en="Main navigation">
-      <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
-      <a href="festivales.html" aria-current="page" data-es="Festivales" data-en="Festivals">Festivales</a>
-      <a href="gastronomia.html" data-es="Gastronomía" data-en="Food">Gastronomía</a>
-      <a href="index.html#planea" data-es="Planea tu viaje" data-en="Plan your trip">Planea tu viaje</a>
+      <ul class="menu-lista">
+        <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li class="desplegable">
+          <a href="festivales.html" aria-current="page" data-es="Festivales" data-en="Festivals">Festivales</a>
+          <button class="sub-boton" type="button" aria-expanded="false" aria-controls="sub-festivales"
+                  aria-label="Submenú de Festivales" data-label-es="Submenú de Festivales" data-label-en="Festivals submenu"><span class="flecha" aria-hidden="true"></span></button>
+          <ul class="submenu" id="sub-festivales">
+          <li><a href="festivales.html#carnaval" lang="pt">Carnaval</a></li>
+          <li><a href="festivales.html#festas-juninas" lang="pt">Festas Juninas</a></li>
+          <li><a href="festivales.html#parintins" data-es="Festival de Parintins" data-en="Parintins Festival">Festival de Parintins</a></li>
+          <li><a href="festivales.html#bumba-meu-boi" lang="pt">Bumba Meu Boi</a></li>
+          <li><a href="festivales.html#cirio-de-nazare" lang="pt">Círio de Nazaré</a></li>
+          <li><a href="festivales.html#farroupilha" data-es="Farroupilha y Oktoberfest" data-en="Farroupilha and Oktoberfest">Farroupilha y Oktoberfest</a></li>
+          </ul>
+        </li>
+        <li class="desplegable">
+          <a href="gastronomia.html" data-es="Gastronomía" data-en="Food">Gastronomía</a>
+          <button class="sub-boton" type="button" aria-expanded="false" aria-controls="sub-gastronomia"
+                  aria-label="Submenú de Gastronomía" data-label-es="Submenú de Gastronomía" data-label-en="Food submenu"><span class="flecha" aria-hidden="true"></span></button>
+          <ul class="submenu" id="sub-gastronomia">
+          <li><a href="gastronomia.html#acaraje" lang="pt">Acarajé</a></li>
+          <li><a href="gastronomia.html#canjica" data-es="Canjica y pamonha" data-en="Canjica and pamonha">Canjica y pamonha</a></li>
+          <li><a href="gastronomia.html#pato-no-tucupi" lang="pt">Pato no tucupi</a></li>
+          <li><a href="gastronomia.html#tacaca" data-es="Tacacá y tambaqui" data-en="Tacacá and tambaqui">Tacacá y tambaqui</a></li>
+          <li><a href="gastronomia.html#feijoada" lang="pt">Feijoada</a></li>
+          <li><a href="gastronomia.html#churrasco" data-es="Churrasco y chimarrão" data-en="Churrasco and chimarrão">Churrasco y chimarrão</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#planea" data-es="Planea tu viaje" data-en="Plan your trip">Planea tu viaje</a></li>
+      </ul>
     </nav>
   </div>
 </header>
@@ -57,9 +83,20 @@
   <section aria-labelledby="titulo-fichas">
     <div class="contenedor">
       <h2 id="titulo-fichas" data-es="Las fiestas, mes a mes" data-en="The festivals, month by month">Las fiestas, mes a mes</h2>
+      <div class="filtro" id="filtro-regiones" hidden>
+        <p class="filtro-titulo" id="filtro-titulo" data-es="¿Qué región le interesa?" data-en="Which region are you interested in?">¿Qué región le interesa?</p>
+        <div class="filtro-botones" role="group" aria-labelledby="filtro-titulo">
+          <button type="button" data-region="todas" aria-pressed="true" data-es="Todas" data-en="All">Todas</button>
+          <button type="button" data-region="nordeste" aria-pressed="false" data-es="Nordeste" data-en="Northeast">Nordeste</button>
+          <button type="button" data-region="norte" aria-pressed="false" data-es="Norte" data-en="North">Norte</button>
+          <button type="button" data-region="sudeste" aria-pressed="false" data-es="Sudeste" data-en="Southeast">Sudeste</button>
+          <button type="button" data-region="sur" aria-pressed="false" data-es="Sur" data-en="South">Sur</button>
+        </div>
+        <p class="filtro-estado" id="filtro-estado" role="status"></p>
+      </div>
       <div class="rejilla dos">
 
-        <article class="tarjeta r">
+        <article id="carnaval" data-region="sudeste nordeste" class="tarjeta r">
           <figure class="foto">
   <picture>
     <source type="image/webp" srcset="images/carnaval-640.webp 640w, images/carnaval-800.webp 800w, images/carnaval-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
@@ -79,7 +116,7 @@
           </p>
         </article>
 
-        <article class="tarjeta">
+        <article id="festas-juninas" data-region="nordeste" class="tarjeta">
           <figure class="foto">
   <picture>
     <source type="image/webp" srcset="images/festas-juninas-640.webp 640w, images/festas-juninas-800.webp 800w, images/festas-juninas-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
@@ -99,7 +136,7 @@
           </p>
         </article>
 
-        <article class="tarjeta a">
+        <article id="parintins" data-region="norte" class="tarjeta a">
           <figure class="foto">
   <picture>
     <source type="image/webp" srcset="images/parintins-640.webp 640w, images/parintins-800.webp 800w, images/parintins-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
@@ -119,7 +156,7 @@
           </p>
         </article>
 
-        <article class="tarjeta v">
+        <article id="bumba-meu-boi" data-region="nordeste" class="tarjeta v">
           <figure class="foto">
   <picture>
     <source type="image/webp" srcset="images/bumba-meu-boi-640.webp 640w, images/bumba-meu-boi-800.webp 800w, images/bumba-meu-boi-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
@@ -139,7 +176,7 @@
           </p>
         </article>
 
-        <article class="tarjeta l">
+        <article id="cirio-de-nazare" data-region="norte" class="tarjeta l">
           <figure class="foto">
   <picture>
     <source type="image/webp" srcset="images/cirio-de-nazare-640.webp 640w, images/cirio-de-nazare-800.webp 800w, images/cirio-de-nazare-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
@@ -159,7 +196,7 @@
           </p>
         </article>
 
-        <article class="tarjeta">
+        <article id="farroupilha" data-region="sur" class="tarjeta">
           <figure class="foto">
   <picture>
     <source type="image/webp" srcset="images/sur-farroupilha-640.webp 640w, images/sur-farroupilha-800.webp 800w, images/sur-farroupilha-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
@@ -244,9 +281,9 @@
       <div>
         <h2 class="pie-titulo" data-es="El sitio" data-en="The site">El sitio</h2>
         <p
-           data-es="Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML y CSS para el curso Programación Web (213025) de la UNAD."
-           data-en="Brasil em Festa is an academic project designing and building a multilingual website with HTML and CSS for the Web Programming course (213025) at UNAD.">
-          Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML y CSS para el curso Programación Web (213025) de la UNAD.
+           data-es="Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML, CSS y JavaScript para el curso Programación Web (213025) de la UNAD."
+           data-en="Brasil em Festa is an academic project designing and building a multilingual website with HTML, CSS and JavaScript for the Web Programming course (213025) at UNAD.">
+          Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML, CSS y JavaScript para el curso Programación Web (213025) de la UNAD.
         </p>
       </div>
       <div>
@@ -275,5 +312,8 @@
 
 <script src="js/idioma.js"></script>
 <script src="js/menu.js"></script>
+<script src="js/desplegable.js"></script>
+<script src="js/personalizacion.js"></script>
+<script src="js/filtro.js"></script>
 </body>
 </html>
