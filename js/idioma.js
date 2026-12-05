@@ -1,0 +1,63 @@
+/* ============================================================
+   Brasil em Festa — cambio de idioma ES / EN
+   Cada texto traducible vive en el HTML con dos atributos:
+     data-es="texto en español"  data-en="text in English"
+   Los atributos alt, title, aria-label y placeholder usan
+     data-alt-es / data-alt-en, data-label-es / data-label-en…
+   La preferencia se guarda en localStorage y, si no existe,
+   se parte del idioma del navegador. Sin JavaScript el sitio
+   se muestra completo en español.
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  var CLAVE = "brasil-em-festa:idioma";
+
+  function idiomaGuardado() {
+    try {
+      var v = localStorage.getItem(CLAVE);
+      if (v === "es" || v === "en") return v;
+    } catch (e) { /* navegación privada: se ignora */ }
+    return (navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es";
+  }
+
+  function guardar(idioma) {
+    try { localStorage.setItem(CLAVE, idioma); } catch (e) { /* sin persistencia */ }
+  }
+
+  function aplicar(idioma) {
+    document.documentElement.lang = idioma === "en" ? "en" : "es";
+
+    document.querySelectorAll("[data-es][data-en]").forEach(function (el) {
+      var texto = el.getAttribute("data-" + idioma);
+      if (texto !== null) el.textContent = texto;
+    });
+
+    ["title", "alt", "aria-label", "placeholder"].forEach(function (attr) {
+      var sufijo = attr.replace("aria-", "");
+      document.querySelectorAll("[data-" + sufijo + "-es]").forEach(function (el) {
+        var v = el.getAttribute("data-" + sufijo + "-" + idioma);
+        if (v !== null) el.setAttribute(attr, v);
+      });
+    });
+
+    var t = document.body.getAttribute("data-titulo-" + idioma);
+    if (t) document.title = t;
+
+    document.querySelectorAll(".idioma button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.idioma === idioma));
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    aplicar(idiomaGuardado());
+    document.querySelectorAll(".idioma button").forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        var idioma = boton.dataset.idioma;
+        guardar(idioma);
+        aplicar(idioma);
+      });
+    });
+  });
+})();
