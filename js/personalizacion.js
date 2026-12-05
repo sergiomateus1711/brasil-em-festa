@@ -28,7 +28,7 @@
       pt:      { manana: "Bom dia!", tarde: "Boa tarde!", noche: "Boa noite!" },
       sugerencias: {
         manana: ["Buen momento para planear: revise el calendario y reserve con tiempo.", "Ver el calendario", "#calendario"],
-        tarde:  ["¿Ya sabe qué fiesta quiere vivir? Compare las cinco antes de decidir.", "Comparar festivales", "festivales.html"],
+        tarde:  ["¿Ya sabe qué fiesta quiere vivir? Compare las seis antes de decidir.", "Comparar festivales", "festivales.html"],
         noche:  ["Hora de cenar: descubra qué se come en cada fiesta.", "Ir a la gastronomía", "gastronomia.html"]
       },
       hoy: "Hoy es",
@@ -54,7 +54,7 @@
       pt:      { manana: "Bom dia!", tarde: "Boa tarde!", noche: "Boa noite!" },
       sugerencias: {
         manana: ["A good time to plan: check the calendar and book early.", "See the calendar", "#calendario"],
-        tarde:  ["Already know which festival you want to live? Compare all five first.", "Compare festivals", "festivales.html"],
+        tarde:  ["Already know which festival you want to live? Compare all six first.", "Compare festivals", "festivales.html"],
         noche:  ["Dinner time: find out what is eaten at each festival.", "Go to the food page", "gastronomia.html"]
       },
       hoy: "Today is",
