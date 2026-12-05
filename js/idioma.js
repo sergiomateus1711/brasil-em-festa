@@ -31,14 +31,15 @@
 
     document.querySelectorAll("[data-es][data-en]").forEach(function (el) {
       var texto = el.getAttribute("data-" + idioma);
-      if (texto !== null) el.textContent = texto;
+      /* solo se reescribe lo que cambia: evita recalcular la página al cargar en español */
+      if (texto !== null && el.textContent.trim() !== texto) el.textContent = texto;
     });
 
     ["title", "alt", "aria-label", "placeholder"].forEach(function (attr) {
       var sufijo = attr.replace("aria-", "");
       document.querySelectorAll("[data-" + sufijo + "-es]").forEach(function (el) {
         var v = el.getAttribute("data-" + sufijo + "-" + idioma);
-        if (v !== null) el.setAttribute(attr, v);
+        if (v !== null && el.getAttribute(attr) !== v) el.setAttribute(attr, v);
       });
     });
 

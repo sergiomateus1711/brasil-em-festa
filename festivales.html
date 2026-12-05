@@ -6,10 +6,13 @@
 <title>Festivales — Brasil em Festa</title>
 <meta name="author" content="Sergio Andrés Algarra Mateus">
 <meta name="description" content="Cinco festivales populares brasileños explicados por región, fecha, origen y forma de participar.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/karla-latin-7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fuentes.css">
 <link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0C0930">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body data-titulo-es="Festivales — Brasil em Festa" data-titulo-en="Festivals — Brasil em Festa">
 
@@ -19,17 +22,20 @@
 
 <header class="cabecera">
   <div class="contenedor barra">
-    <a class="marca" href="index.html"><span class="punto"></span>Brasil em Festa</a>
-    <nav class="menu" aria-label="Navegación principal" data-label-es="Navegación principal" data-label-en="Main navigation">
+    <a class="marca" href="index.html"><span class="punto" aria-hidden="true"></span>Brasil em Festa</a>
+    <div class="controles">
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="icono" aria-hidden="true"></span><span data-es="Menú" data-en="Menu">Menú</span></button>
+      <div class="idioma" role="group" data-label-es="Idioma del sitio" data-label-en="Site language" aria-label="Idioma del sitio">
+        <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+        <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <nav class="menu" id="menu-principal" aria-label="Navegación principal" data-label-es="Navegación principal" data-label-en="Main navigation">
       <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
       <a href="festivales.html" aria-current="page" data-es="Festivales" data-en="Festivals">Festivales</a>
       <a href="gastronomia.html" data-es="Gastronomía" data-en="Food">Gastronomía</a>
       <a href="index.html#planea" data-es="Planea tu viaje" data-en="Plan your trip">Planea tu viaje</a>
     </nav>
-    <div class="idioma" role="group" data-label-es="Idioma del sitio" data-label-en="Site language" aria-label="Idioma del sitio">
-      <button type="button" data-idioma="es" aria-pressed="true">ES</button>
-      <button type="button" data-idioma="en" aria-pressed="false">EN</button>
-    </div>
   </div>
 </header>
 
@@ -43,114 +49,133 @@
       </h1>
       <p class="entradilla" data-es="Cada ficha responde lo mismo: cuándo ocurre, dónde, de dónde viene y cómo se participa. El orden es cronológico, como lo vive quien está allí."
          data-en="Every entry answers the same questions: when it happens, where, where it comes from and how to take part. The order is chronological, the way it is lived on the ground.">
-        Cada ficha responde lo mismo: cuándo ocurre, dónde, de dónde viene y cómo se participa.
+        Cada ficha responde lo mismo: cuándo ocurre, dónde, de dónde viene y cómo se participa. El orden es cronológico, como lo vive quien está allí.
       </p>
     </div>
   </section>
 
-  <section>
+  <section aria-labelledby="titulo-fichas">
     <div class="contenedor">
+      <h2 id="titulo-fichas" data-es="Las fiestas, mes a mes" data-en="The festivals, month by month">Las fiestas, mes a mes</h2>
       <div class="rejilla dos">
 
         <article class="tarjeta r">
           <figure class="foto">
-  <img src="images/carnaval.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/carnaval-640.webp 640w, images/carnaval-800.webp 800w, images/carnaval-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/carnaval.jpg" fetchpriority="high" width="1600" height="900"
        alt="Desfile de una escuela de samba con trajes de plumas y fantasías de colores" data-alt-es="Desfile de una escuela de samba con trajes de plumas y fantasías de colores" data-alt-en="Samba school parade with feathered costumes and colourful fantasias">
+  </picture>
 </figure>
           <p class="region" data-es="Febrero o marzo · Sudeste y Nordeste" data-en="February or March · Southeast and Northeast">Febrero o marzo · Sudeste y Nordeste</p>
           <h3 lang="pt">Carnaval</h3>
           <p data-es="La fiesta más conocida del país es en realidad varias. En Río el centro es el Sambódromo y el desfile competitivo de las escuelas de samba; en Salvador la calle pertenece al trío elétrico y al axé; en Olinda y Recife los muñecos gigantes y el frevo abren paso a bloques que caminan desde el amanecer."
              data-en="The country’s best-known festival is really several. In Rio the centre is the Sambadrome and the competitive samba-school parade; in Salvador the street belongs to the trio elétrico and axé; in Olinda and Recife giant puppets and frevo lead street blocks that walk from dawn.">
-            La fiesta más conocida del país es en realidad varias.
+            La fiesta más conocida del país es en realidad varias. En Río el centro es el Sambódromo y el desfile competitivo de las escuelas de samba; en Salvador la calle pertenece al trío elétrico y al axé; en Olinda y Recife los muñecos gigantes y el frevo abren paso a bloques que caminan desde el amanecer.
           </p>
           <p data-es="Origen: entrudo portugués mezclado con tradiciones africanas de tambor y cortejo real, reorganizado en escuelas de samba desde 1928."
              data-en="Origin: the Portuguese entrudo mixed with African drumming and royal-court traditions, reorganised into samba schools from 1928.">
-            Origen: entrudo portugués mezclado con tradiciones africanas.
+            Origen: entrudo portugués mezclado con tradiciones africanas de tambor y cortejo real, reorganizado en escuelas de samba desde 1928.
           </p>
         </article>
 
         <article class="tarjeta">
           <figure class="foto">
-  <img src="images/festas-juninas.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/festas-juninas-640.webp 640w, images/festas-juninas-800.webp 800w, images/festas-juninas-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/festas-juninas.jpg" width="1600" height="900" loading="lazy"
        alt="Mujeres con vestidos de chita y sombrero junino tocando triángulo y zabumba bajo banderines de papel" data-alt-es="Mujeres con vestidos de chita y sombrero junino tocando triángulo y zabumba bajo banderines de papel" data-alt-en="Women in chita dresses and June-festival hats playing triangle and zabumba under paper bunting">
+  </picture>
 </figure>
           <p class="region" data-es="Junio · Nordeste" data-en="June · Northeast">Junio · Nordeste</p>
           <h3 lang="pt">Festas Juninas</h3>
           <p data-es="Durante todo junio, los pueblos del interior levantan arraiais: plazas cubiertas de banderines de papel, hoguera al centro y forró de acordeón, triángulo y zabumba. Caruaru y Campina Grande se disputan el título del San Juan más grande del mundo."
              data-en="Through all of June, inland towns raise arraiais: squares covered in paper bunting, a bonfire at the centre and forró played on accordion, triangle and zabumba. Caruaru and Campina Grande compete for the title of the world’s largest São João.">
-            Durante todo junio, los pueblos del interior levantan arraiais.
+            Durante todo junio, los pueblos del interior levantan arraiais: plazas cubiertas de banderines de papel, hoguera al centro y forró de acordeón, triángulo y zabumba. Caruaru y Campina Grande se disputan el título del San Juan más grande del mundo.
           </p>
           <p data-es="Origen: fiestas europeas de solsticio adaptadas al calendario agrícola del maíz y a los santos Juan, Antonio y Pedro."
              data-en="Origin: European solstice festivals adapted to the corn harvest calendar and to Saints John, Anthony and Peter.">
-            Origen: fiestas europeas de solsticio adaptadas al calendario del maíz.
+            Origen: fiestas europeas de solsticio adaptadas al calendario agrícola del maíz y a los santos Juan, Antonio y Pedro.
           </p>
         </article>
 
         <article class="tarjeta a">
           <figure class="foto">
-  <img src="images/parintins.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/parintins-640.webp 640w, images/parintins-800.webp 800w, images/parintins-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/parintins.jpg" width="1600" height="900" loading="lazy"
        alt="Barco fluvial de madera con pasajeros navegando por el río Amazonas" data-alt-es="Barco fluvial de madera con pasajeros navegando por el río Amazonas" data-alt-en="Wooden river boat with passengers sailing on the Amazon river">
+  </picture>
 </figure>
           <p class="region" data-es="Último fin de semana de junio · Norte" data-en="Last weekend of June · North">Último fin de semana de junio · Norte</p>
           <h3 lang="pt">Festival de Parintins</h3>
           <p data-es="En una isla del río Amazonas, dos bumbás —Garantido, rojo, y Caprichoso, azul— compiten tres noches en el Bumbódromo con carros alegóricos, coreografías masivas y leyendas amazónicas. La ciudad entera se divide por color: hasta las tiendas cambian de logo."
              data-en="On an island in the Amazon river, two bumbás — Garantido in red and Caprichoso in blue — compete over three nights in the Bumbódromo with floats, mass choreography and Amazonian legends. The whole town splits by colour: even shop logos change.">
-            Dos bumbás compiten tres noches en el Bumbódromo.
+            En una isla del río Amazonas, dos bumbás —Garantido, rojo, y Caprichoso, azul— compiten tres noches en el Bumbódromo con carros alegóricos, coreografías masivas y leyendas amazónicas. La ciudad entera se divide por color: hasta las tiendas cambian de logo.
           </p>
           <p data-es="Origen: el bumba meu boi nordestino llevado por migrantes al Amazonas y transformado en espectáculo de arena desde 1965."
              data-en="Origin: the northeastern bumba meu boi brought to the Amazon by migrants and turned into arena spectacle from 1965.">
-            Origen: el bumba meu boi llevado al Amazonas por migrantes.
+            Origen: el bumba meu boi nordestino llevado por migrantes al Amazonas y transformado en espectáculo de arena desde 1965.
           </p>
         </article>
 
         <article class="tarjeta v">
           <figure class="foto">
-  <img src="images/bumba-meu-boi.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/bumba-meu-boi-640.webp 640w, images/bumba-meu-boi-800.webp 800w, images/bumba-meu-boi-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/bumba-meu-boi.jpg" width="1600" height="900" loading="lazy"
        alt="Grupo brasileño de percusión tocando surdos en la calle" data-alt-es="Grupo brasileño de percusión tocando surdos en la calle" data-alt-en="Brazilian percussion group playing surdo drums in the street">
+  </picture>
 </figure>
           <p class="region" data-es="Junio a agosto · Maranhão" data-en="June to August · Maranhão">Junio a agosto · Maranhão</p>
           <h3 lang="pt">Bumba Meu Boi</h3>
           <p data-es="Un buey muere y resucita cada año en una obra danzada que dura semanas. En São Luís conviven varios sotaques —estilos de tambor y verso— y cada grupo cose durante meses el traje bordado con lentejuelas del buey."
              data-en="An ox dies and is reborn every year in a danced play that lasts weeks. In São Luís several sotaques — drum and verse styles — coexist, and each group spends months embroidering the ox’s sequinned costume.">
-            Un buey muere y resucita cada año en una obra danzada.
+            Un buey muere y resucita cada año en una obra danzada que dura semanas. En São Luís conviven varios sotaques —estilos de tambor y verso— y cada grupo cose durante meses el traje bordado con lentejuelas del buey.
           </p>
           <p data-es="Reconocimiento: Patrimonio Cultural Inmaterial de la Humanidad (UNESCO, 2019)."
              data-en="Recognition: Intangible Cultural Heritage of Humanity (UNESCO, 2019).">
-            Reconocimiento: Patrimonio Cultural Inmaterial (UNESCO, 2019).
+            Reconocimiento: Patrimonio Cultural Inmaterial de la Humanidad (UNESCO, 2019).
           </p>
         </article>
 
         <article class="tarjeta l">
           <figure class="foto">
-  <img src="images/cirio-de-nazare.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/cirio-de-nazare-640.webp 640w, images/cirio-de-nazare-800.webp 800w, images/cirio-de-nazare-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/cirio-de-nazare.jpg" width="1600" height="900" loading="lazy"
        alt="Fachadas coloniales del centro histórico de Belém do Pará" data-alt-es="Fachadas coloniales del centro histórico de Belém do Pará" data-alt-en="Colonial facades in the historic centre of Belém do Pará">
+  </picture>
 </figure>
           <p class="region" data-es="Segundo domingo de octubre · Pará" data-en="Second Sunday of October · Pará">Segundo domingo de octubre · Pará</p>
           <h3 lang="pt">Círio de Nazaré</h3>
           <p data-es="La mayor procesión católica de Brasil. Cerca de dos millones de personas acompañan la imagen de Nuestra Señora de Nazaret por Belém; miles caminan descalzos sujetando una cuerda de 400 metros como promesa cumplida."
              data-en="Brazil’s largest Catholic procession. Around two million people accompany the image of Our Lady of Nazareth through Belém; thousands walk barefoot holding a 400-metre rope as a promise fulfilled.">
-            La mayor procesión católica de Brasil.
+            La mayor procesión católica de Brasil. Cerca de dos millones de personas acompañan la imagen de Nuestra Señora de Nazaret por Belém; miles caminan descalzos sujetando una cuerda de 400 metros como promesa cumplida.
           </p>
           <p data-es="Después de la procesión, la ciudad almuerza pato no tucupi y maniçoba en familia: el Círio también es una fecha gastronómica."
              data-en="After the procession the city sits down to pato no tucupi and maniçoba: the Círio is a culinary date as much as a religious one.">
-            Después de la procesión, la ciudad almuerza pato no tucupi.
+            Después de la procesión, la ciudad almuerza pato no tucupi y maniçoba en familia: el Círio también es una fecha gastronómica.
           </p>
         </article>
 
         <article class="tarjeta">
           <figure class="foto">
-  <img src="images/sur-farroupilha.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/sur-farroupilha-640.webp 640w, images/sur-farroupilha-800.webp 800w, images/sur-farroupilha-1100.webp 1100w" sizes="(min-width: 900px) 560px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/sur-farroupilha.jpg" width="1600" height="900" loading="lazy"
        alt="Jinete con sombrero arreando ganado en campo abierto de Rio Grande do Sul" data-alt-es="Jinete con sombrero arreando ganado en campo abierto de Rio Grande do Sul" data-alt-en="Rider in a hat herding cattle on open plains in Rio Grande do Sul">
+  </picture>
 </figure>
           <p class="region" data-es="Septiembre y octubre · Sur" data-en="September and October · South">Septiembre y octubre · Sur</p>
           <h3 lang="pt">Farroupilha y Oktoberfest</h3>
           <p data-es="El sur celebra su propia memoria: la Semana Farroupilha recuerda la revolución gaúcha de 1835 con cabalgatas, chimarrão y galpones; en Blumenau, ciudad fundada por colonos alemanes, la Oktoberfest reúne desde 1984 a más de medio millón de visitantes."
              data-en="The south celebrates its own memory: Semana Farroupilha recalls the 1835 gaúcho revolution with cavalcades, chimarrão and galpões; in Blumenau, founded by German settlers, the Oktoberfest has drawn over half a million visitors since 1984.">
-            El sur celebra su propia memoria.
+            El sur celebra su propia memoria: la Semana Farroupilha recuerda la revolución gaúcha de 1835 con cabalgatas, chimarrão y galpones; en Blumenau, ciudad fundada por colonos alemanes, la Oktoberfest reúne desde 1984 a más de medio millón de visitantes.
           </p>
           <p data-es="Sirven para recordar algo que el turismo suele olvidar: Brasil también es europeo, indígena, africano, árabe y japonés a la vez."
              data-en="They are a reminder of something tourism often forgets: Brazil is European, Indigenous, African, Arab and Japanese all at once.">
-            Brasil es europeo, indígena, africano, árabe y japonés a la vez.
+            Sirven para recordar algo que el turismo suele olvidar: Brasil también es europeo, indígena, africano, árabe y japonés a la vez.
           </p>
         </article>
 
@@ -161,12 +186,12 @@
   <section>
     <div class="contenedor">
       <h2 data-es="Qué esperar de cada fiesta" data-en="What to expect at each festival">Qué esperar de cada fiesta</h2>
-      <div class="tabla-envoltura">
+      <div class="tabla-envoltura" tabindex="0" role="region" aria-labelledby="tabla-1-titulo">
         <table>
-          <caption class="entradilla" style="text-align:left;margin-bottom:.5rem"
+          <caption class="entradilla" id="tabla-1-titulo"
                    data-es="Datos orientativos para planear un viaje; las fechas religiosas varían cada año."
                    data-en="Guideline data for planning a trip; religious dates shift every year.">
-            Datos orientativos para planear un viaje.
+            Datos orientativos para planear un viaje; las fechas religiosas varían cada año.
           </caption>
           <thead>
             <tr>
@@ -205,7 +230,7 @@
           </tbody>
         </table>
       </div>
-      <p style="margin-top:2rem">
+      <p class="separado">
         <a class="boton" href="gastronomia.html" data-es="Seguir con la cocina de cada fiesta" data-en="Continue with the food of each festival">Seguir con la cocina de cada fiesta</a>
       </p>
     </div>
@@ -217,15 +242,15 @@
   <div class="contenedor">
     <div class="rejilla-pie">
       <div>
-        <h4 data-es="El sitio" data-en="The site">El sitio</h4>
-        <p style="color:var(--areia-tenue);font-size:.93rem;margin:0"
+        <h2 class="pie-titulo" data-es="El sitio" data-en="The site">El sitio</h2>
+        <p
            data-es="Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML y CSS para el curso Programación Web (213025) de la UNAD."
            data-en="Brasil em Festa is an academic project designing and building a multilingual website with HTML and CSS for the Web Programming course (213025) at UNAD.">
-          Proyecto académico del curso Programación Web (213025) de la UNAD.
+          Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML y CSS para el curso Programación Web (213025) de la UNAD.
         </p>
       </div>
       <div>
-        <h4 data-es="Secciones" data-en="Sections">Secciones</h4>
+        <h2 class="pie-titulo" data-es="Secciones" data-en="Sections">Secciones</h2>
         <ul>
           <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
           <li><a href="festivales.html" data-es="Festivales" data-en="Festivals">Festivales</a></li>
@@ -233,7 +258,7 @@
         </ul>
       </div>
       <div>
-        <h4 data-es="Accesibilidad" data-en="Accessibility">Accesibilidad</h4>
+        <h2 class="pie-titulo" data-es="Accesibilidad" data-en="Accessibility">Accesibilidad</h2>
         <ul>
           <li><span data-es="Contraste AA en todo el texto" data-en="AA contrast on all text">Contraste AA en todo el texto</span></li>
           <li><span data-es="Navegación por teclado" data-en="Keyboard navigation">Navegación por teclado</span></li>
@@ -249,5 +274,6 @@
 </footer>
 
 <script src="js/idioma.js"></script>
+<script src="js/menu.js"></script>
 </body>
 </html>

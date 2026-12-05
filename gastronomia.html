@@ -6,10 +6,13 @@
 <title>Gastronomía — Brasil em Festa</title>
 <meta name="author" content="Sergio Andrés Algarra Mateus">
 <meta name="description" content="Qué se cocina en cada festival brasileño: ingrediente, región y significado del plato.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/karla-latin-7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fuentes.css">
 <link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0C0930">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body data-titulo-es="Gastronomía — Brasil em Festa" data-titulo-en="Food — Brasil em Festa">
 
@@ -19,17 +22,20 @@
 
 <header class="cabecera">
   <div class="contenedor barra">
-    <a class="marca" href="index.html"><span class="punto"></span>Brasil em Festa</a>
-    <nav class="menu" aria-label="Navegación principal" data-label-es="Navegación principal" data-label-en="Main navigation">
+    <a class="marca" href="index.html"><span class="punto" aria-hidden="true"></span>Brasil em Festa</a>
+    <div class="controles">
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="icono" aria-hidden="true"></span><span data-es="Menú" data-en="Menu">Menú</span></button>
+      <div class="idioma" role="group" data-label-es="Idioma del sitio" data-label-en="Site language" aria-label="Idioma del sitio">
+        <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+        <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <nav class="menu" id="menu-principal" aria-label="Navegación principal" data-label-es="Navegación principal" data-label-en="Main navigation">
       <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
       <a href="festivales.html" data-es="Festivales" data-en="Festivals">Festivales</a>
       <a href="gastronomia.html" aria-current="page" data-es="Gastronomía" data-en="Food">Gastronomía</a>
       <a href="index.html#planea" data-es="Planea tu viaje" data-en="Plan your trip">Planea tu viaje</a>
     </nav>
-    <div class="idioma" role="group" data-label-es="Idioma del sitio" data-label-en="Site language" aria-label="Idioma del sitio">
-      <button type="button" data-idioma="es" aria-pressed="true">ES</button>
-      <button type="button" data-idioma="en" aria-pressed="false">EN</button>
-    </div>
   </div>
 </header>
 
@@ -43,7 +49,7 @@
       </h1>
       <p class="entradilla" data-es="La cocina brasileña se lee como un mapa de migraciones: el ñame y el aceite de dendê llegaron de África occidental, la mandioca y el tucupi son indígenas, el bacalao y los dulces de huevo vinieron de Portugal. En la mesa de fiesta las tres historias se sirven juntas."
          data-en="Brazilian cooking reads like a map of migrations: yam and dendê oil came from West Africa, cassava and tucupi are Indigenous, salt cod and egg sweets arrived from Portugal. On the festival table all three histories are served together.">
-        La cocina brasileña se lee como un mapa de migraciones.
+        La cocina brasileña se lee como un mapa de migraciones: el ñame y el aceite de dendê llegaron de África occidental, la mandioca y el tucupi son indígenas, el bacalao y los dulces de huevo vinieron de Portugal. En la mesa de fiesta las tres historias se sirven juntas.
       </p>
     </div>
   </section>
@@ -55,89 +61,107 @@
       <div class="rejilla">
         <article class="tarjeta r">
           <figure class="foto">
-  <img src="images/acaraje.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/acaraje-640.webp 640w, images/acaraje-800.webp 800w, images/acaraje-1100.webp 1100w" sizes="(min-width: 900px) 370px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/acaraje.jpg" fetchpriority="high" width="1600" height="900"
        alt="Frituras doradas de acarajé servidas en un plato con salsa" data-alt-es="Frituras doradas de acarajé servidas en un plato con salsa" data-alt-en="Golden acarajé fritters served on a plate with sauce">
+  </picture>
 </figure>
           <p class="region" data-es="Carnaval · Bahía" data-en="Carnaval · Bahia">Carnaval · Bahía</p>
           <h3 lang="pt">Acarajé</h3>
           <p data-es="Masa de frijol carita frita en aceite de dendê y rellena de camarón seco, vatapá y caruru. Lo venden las baianas de acarajé, vestidas de blanco, y es a la vez comida de calle y ofrenda religiosa del candomblé."
              data-en="A black-eyed pea fritter fried in dendê oil and filled with dried shrimp, vatapá and caruru. Sold by the baianas de acarajé dressed in white, it is street food and a candomblé offering at once.">
-            Masa de frijol carita frita en aceite de dendê.
+            Masa de frijol carita frita en aceite de dendê y rellena de camarón seco, vatapá y caruru. Lo venden las baianas de acarajé, vestidas de blanco, y es a la vez comida de calle y ofrenda religiosa del candomblé.
           </p>
           <p data-es="Oficio reconocido como patrimonio cultural brasileño en 2005." data-en="The trade was recognised as Brazilian cultural heritage in 2005.">
-            Oficio reconocido como patrimonio cultural en 2005.
+            Oficio reconocido como patrimonio cultural brasileño en 2005.
           </p>
         </article>
 
         <article class="tarjeta">
           <figure class="foto">
-  <img src="images/canjica.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/canjica-640.webp 640w, images/canjica-800.webp 800w, images/canjica-1100.webp 1100w" sizes="(min-width: 900px) 370px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/canjica.jpg" width="1600" height="900" loading="lazy"
        alt="Mazorcas de maíz frescas, ingrediente base de la canjica y la pamonha" data-alt-es="Mazorcas de maíz frescas, ingrediente base de la canjica y la pamonha" data-alt-en="Fresh corn cobs, the base ingredient of canjica and pamonha">
+  </picture>
 </figure>
           <p class="region" data-es="Festas Juninas · Nordeste" data-en="June festivals · Northeast">Festas Juninas · Nordeste</p>
           <h3 lang="pt">Canjica, pamonha y bolo de milho</h3>
           <p data-es="Junio es el mes de la cosecha del maíz y todo el arraial gira alrededor de él: canjica dulce con leche y canela, pamonha envuelta en la propia hoja, pastel de maíz, maíz asado en la hoguera."
              data-en="June is the corn harvest and the whole arraial revolves around it: sweet canjica with milk and cinnamon, pamonha wrapped in its own husk, corn cake, and cobs roasted on the bonfire.">
-            Junio es el mes de la cosecha del maíz.
+            Junio es el mes de la cosecha del maíz y todo el arraial gira alrededor de él: canjica dulce con leche y canela, pamonha envuelta en la propia hoja, pastel de maíz, maíz asado en la hoguera.
           </p>
           <p data-es="Se acompaña con quentão, vino caliente con jengibre que se sirve junto al fuego."
              data-en="Served with quentão, hot wine with ginger, poured beside the fire.">
-            Se acompaña con quentão.
+            Se acompaña con quentão, vino caliente con jengibre que se sirve junto al fuego.
           </p>
         </article>
 
         <article class="tarjeta l">
           <figure class="foto">
-  <img src="images/pato-no-tucupi.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/pato-no-tucupi-640.webp 640w, images/pato-no-tucupi-800.webp 800w, images/pato-no-tucupi-1100.webp 1100w" sizes="(min-width: 900px) 370px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/pato-no-tucupi.jpg" width="1600" height="900" loading="lazy"
        alt="Pato asado servido en un plato, base del pato no tucupi" data-alt-es="Pato asado servido en un plato, base del pato no tucupi" data-alt-en="Roast duck served on a plate, the base of pato no tucupi">
+  </picture>
 </figure>
           <p class="region" data-es="Círio de Nazaré · Pará" data-en="Círio de Nazaré · Pará">Círio de Nazaré · Pará</p>
           <h3 lang="pt">Pato no tucupi y maniçoba</h3>
           <p data-es="El almuerzo del Círio es indígena en su base: tucupi, caldo amarillo extraído de la mandioca brava, y jambu, una hierba que adormece la lengua. La maniçoba cuece hojas de mandioca durante siete días para volverlas comestibles."
              data-en="The Círio lunch is Indigenous at its root: tucupi, the yellow broth pressed from bitter cassava, and jambu, a herb that numbs the tongue. Maniçoba simmers cassava leaves for seven days to make them edible.">
-            El almuerzo del Círio es indígena en su base.
+            El almuerzo del Círio es indígena en su base: tucupi, caldo amarillo extraído de la mandioca brava, y jambu, una hierba que adormece la lengua. La maniçoba cuece hojas de mandioca durante siete días para volverlas comestibles.
           </p>
           <p data-es="Es la única fecha del año en que muchas familias paraenses cocinan ambos platos." data-en="It is the one date of the year when many families in Pará cook both dishes.">
-            Muchas familias sólo lo cocinan ese día.
+            Es la única fecha del año en que muchas familias paraenses cocinan ambos platos.
           </p>
         </article>
 
         <article class="tarjeta a">
           <figure class="foto">
-  <img src="images/tacaca.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/tacaca-640.webp 640w, images/tacaca-800.webp 800w, images/tacaca-1100.webp 1100w" sizes="(min-width: 900px) 370px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/tacaca.jpg" width="1600" height="900" loading="lazy"
        alt="Cuchara sobre un caldo humeante de tacacá" data-alt-es="Cuchara sobre un caldo humeante de tacacá" data-alt-en="Spoon over a steaming bowl of tacacá broth">
+  </picture>
 </figure>
           <p class="region" data-es="Parintins · Amazonas" data-en="Parintins · Amazonas">Parintins · Amazonas</p>
           <h3 lang="pt">Tacacá y tambaqui</h3>
           <p data-es="El tacacá se toma de pie, en una cuia de calabaza: caldo caliente de tucupi con goma de mandioca, camarón y jambu. El tambaqui, pez de río, se asa entero a la brasa en las noches de festival."
              data-en="Tacacá is drunk standing, from a gourd cuia: hot tucupi broth with cassava starch, shrimp and jambu. Tambaqui, a river fish, is grilled whole over coals on festival nights.">
-            El tacacá se toma de pie, en una cuia de calabaza.
+            El tacacá se toma de pie, en una cuia de calabaza: caldo caliente de tucupi con goma de mandioca, camarón y jambu. El tambaqui, pez de río, se asa entero a la brasa en las noches de festival.
           </p>
         </article>
 
         <article class="tarjeta v">
           <figure class="foto">
-  <img src="images/feijoada.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/feijoada-640.webp 640w, images/feijoada-800.webp 800w, images/feijoada-1100.webp 1100w" sizes="(min-width: 900px) 370px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/feijoada.jpg" width="1600" height="900" loading="lazy"
        alt="Feijoada de frijol negro en un cuenco acompañada de limas" data-alt-es="Feijoada de frijol negro en un cuenco acompañada de limas" data-alt-en="Black-bean feijoada in a bowl served with limes">
+  </picture>
 </figure>
           <p class="region" data-es="Todo el año · Todo el país" data-en="Year-round · Nationwide">Todo el año · Todo el país</p>
           <h3 lang="pt">Feijoada</h3>
           <p data-es="Frijol negro con carnes de cerdo, servido con arroz, farofa, col rizada y naranja. Se come el sábado, despacio y en grupo: más que un plato es un formato social."
              data-en="Black beans with cuts of pork, served with rice, farofa, collard greens and orange. Eaten on Saturdays, slowly and in company: less a dish than a social format.">
-            Frijol negro con carnes de cerdo, servido en grupo.
+            Frijol negro con carnes de cerdo, servido con arroz, farofa, col rizada y naranja. Se come el sábado, despacio y en grupo: más que un plato es un formato social.
           </p>
         </article>
 
         <article class="tarjeta">
           <figure class="foto">
-  <img src="images/churrasco.jpg" width="1600" height="900" loading="lazy"
+  <picture>
+    <source type="image/webp" srcset="images/churrasco-640.webp 640w, images/churrasco-800.webp 800w, images/churrasco-1100.webp 1100w" sizes="(min-width: 900px) 370px, (min-width: 640px) 50vw, 100vw">
+    <img src="images/churrasco.jpg" width="1600" height="900" loading="lazy"
        alt="Cortes de carne asándose sobre brasas en un churrasco gaúcho" data-alt-es="Cortes de carne asándose sobre brasas en un churrasco gaúcho" data-alt-en="Cuts of meat grilling over embers at a gaúcho churrasco">
+  </picture>
 </figure>
           <p class="region" data-es="Sur · Semana Farroupilha" data-en="South · Semana Farroupilha">Sur · Semana Farroupilha</p>
           <h3 lang="pt">Churrasco y chimarrão</h3>
           <p data-es="En Rio Grande do Sul la carne se asa con sal gruesa sobre brasa y la yerba mate circula en una calabaza compartida, siempre en el mismo sentido y sin remover la bombilla."
              data-en="In Rio Grande do Sul meat is grilled with coarse salt over embers and yerba mate circulates in a shared gourd, always in the same direction and without stirring the straw.">
-            La carne se asa con sal gruesa sobre brasa.
+            En Rio Grande do Sul la carne se asa con sal gruesa sobre brasa y la yerba mate circula en una calabaza compartida, siempre en el mismo sentido y sin remover la bombilla.
           </p>
         </article>
       </div>
@@ -149,15 +173,16 @@
       <div>
         <h2 data-es="Cómo pedir sin equivocarse" data-en="How to order without slipping up">Cómo pedir sin equivocarse</h2>
         <ul class="lista-limpia">
-          <li><b data-es="Picante" data-en="Spice">Picante</b><span data-es="La pimienta casi siempre va aparte, en un frasco: usted decide." data-en="Chilli almost always comes on the side, in a jar: you decide.">La pimienta casi siempre va aparte, en un frasco.</span></li>
-          <li><b data-es="Vegetariano" data-en="Vegetarian">Vegetariano</b><span data-es="Pida acarajé «só com vatapá», o pamonha y canjica en junio." data-en="Ask for acarajé “só com vatapá”, or pamonha and canjica in June.">Pida acarajé «só com vatapá».</span></li>
-          <li><b data-es="Alergias" data-en="Allergies">Alergias</b><span data-es="El dendê y el camarón seco están en casi toda la cocina bahiana de fiesta." data-en="Dendê oil and dried shrimp appear in most Bahian festival cooking.">El dendê y el camarón seco están en casi toda la cocina bahiana.</span></li>
-          <li><b data-es="Jambu" data-en="Jambu">Jambu</b><span data-es="Adormece la boca durante un minuto. Es normal, no es una reacción alérgica." data-en="It numbs the mouth for about a minute. That is normal, not an allergic reaction.">Adormece la boca durante un minuto. Es normal.</span></li>
+          <li><b data-es="Picante" data-en="Spice">Picante</b><span data-es="La pimienta casi siempre va aparte, en un frasco: usted decide." data-en="Chilli almost always comes on the side, in a jar: you decide.">La pimienta casi siempre va aparte, en un frasco: usted decide.</span></li>
+          <li><b data-es="Vegetariano" data-en="Vegetarian">Vegetariano</b><span data-es="Pida acarajé «só com vatapá», o pamonha y canjica en junio." data-en="Ask for acarajé “só com vatapá”, or pamonha and canjica in June.">Pida acarajé «só com vatapá», o pamonha y canjica en junio.</span></li>
+          <li><b data-es="Alergias" data-en="Allergies">Alergias</b><span data-es="El dendê y el camarón seco están en casi toda la cocina bahiana de fiesta." data-en="Dendê oil and dried shrimp appear in most Bahian festival cooking.">El dendê y el camarón seco están en casi toda la cocina bahiana de fiesta.</span></li>
+          <li><b data-es="Jambu" data-en="Jambu">Jambu</b><span data-es="Adormece la boca durante un minuto. Es normal, no es una reacción alérgica." data-en="It numbs the mouth for about a minute. That is normal, not an allergic reaction.">Adormece la boca durante un minuto. Es normal, no es una reacción alérgica.</span></li>
         </ul>
       </div>
       <div>
-        <div class="tabla-envoltura">
+        <div class="tabla-envoltura tabla-corta" tabindex="0" role="region" aria-labelledby="tabla-1-titulo">
           <table>
+            <caption class="nota" id="tabla-1-titulo" data-es="De dónde viene cada ingrediente de la mesa de fiesta" data-en="Where each ingredient on the festival table comes from">De dónde viene cada ingrediente de la mesa de fiesta</caption>
             <thead>
               <tr>
                 <th scope="col" data-es="Ingrediente" data-en="Ingredient">Ingrediente</th>
@@ -173,7 +198,7 @@
             </tbody>
           </table>
         </div>
-        <p style="margin-top:2rem">
+        <p class="separado">
           <a class="boton secundario" href="index.html" data-es="Volver al inicio" data-en="Back to home">Volver al inicio</a>
         </p>
       </div>
@@ -186,15 +211,15 @@
   <div class="contenedor">
     <div class="rejilla-pie">
       <div>
-        <h4 data-es="El sitio" data-en="The site">El sitio</h4>
-        <p style="color:var(--areia-tenue);font-size:.93rem;margin:0"
+        <h2 class="pie-titulo" data-es="El sitio" data-en="The site">El sitio</h2>
+        <p
            data-es="Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML y CSS para el curso Programación Web (213025) de la UNAD."
            data-en="Brasil em Festa is an academic project designing and building a multilingual website with HTML and CSS for the Web Programming course (213025) at UNAD.">
-          Proyecto académico del curso Programación Web (213025) de la UNAD.
+          Brasil em Festa es un proyecto académico de diseño y desarrollo de un sitio web multilingüe con HTML y CSS para el curso Programación Web (213025) de la UNAD.
         </p>
       </div>
       <div>
-        <h4 data-es="Secciones" data-en="Sections">Secciones</h4>
+        <h2 class="pie-titulo" data-es="Secciones" data-en="Sections">Secciones</h2>
         <ul>
           <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
           <li><a href="festivales.html" data-es="Festivales" data-en="Festivals">Festivales</a></li>
@@ -202,7 +227,7 @@
         </ul>
       </div>
       <div>
-        <h4 data-es="Accesibilidad" data-en="Accessibility">Accesibilidad</h4>
+        <h2 class="pie-titulo" data-es="Accesibilidad" data-en="Accessibility">Accesibilidad</h2>
         <ul>
           <li><span data-es="Contraste AA en todo el texto" data-en="AA contrast on all text">Contraste AA en todo el texto</span></li>
           <li><span data-es="Navegación por teclado" data-en="Keyboard navigation">Navegación por teclado</span></li>
@@ -218,5 +243,6 @@
 </footer>
 
 <script src="js/idioma.js"></script>
+<script src="js/menu.js"></script>
 </body>
 </html>
